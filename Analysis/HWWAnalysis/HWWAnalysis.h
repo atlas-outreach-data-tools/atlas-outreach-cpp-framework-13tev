@@ -270,23 +270,44 @@ void HWWAnalysis::Init(TTree *tree)
   lep_isTightID = 0;
   lep_isTightIso = 0;
   lep_isTrigMatched = 0;
-  
+  mcWeight = 1;
+  initial_sum_of_weights = 1;
+  xsec = 1;
+  filteff = 1;
+  kfac = 1;
+
   // Set branch addresses and branch pointers
   if (!tree) return;
   fChain = tree;
   fChain->SetMakeClass(1);
+  if (fChain->GetBranch("ScaleFactor_PILEUP")) {
+    fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
+  }
+  if (fChain->GetBranch("mcWeight")) {
+    fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
+  }
+  if (fChain->GetBranch("sum_of_weights")) {
+    fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
+  }
+  if (fChain->GetBranch("xsec")) {
+    fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
+  }
+  if (fChain->GetBranch("filteff")) {
+    fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
+  }
+  if (fChain->GetBranch("kfac")) {
+    fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
+  }
 
-  fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
-  fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
-  fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
-  fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
-  fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
   fChain->SetBranchAddress("trigE", &trigE, &b_trigE);
   fChain->SetBranchAddress("trigM", &trigM, &b_trigM);
 
-  fChain->SetBranchAddress("ScaleFactor_FTAG", &ScaleFactor_FTAG, &b_ScaleFactor_FTAG);
-  fChain->SetBranchAddress("ScaleFactor_BTAG", &ScaleFactor_BTAG, &b_ScaleFactor_BTAG);
-  fChain->SetBranchAddress("ScaleFactor_JVT", &ScaleFactor_JVT, &b_ScaleFactor_JVT);
+  if (fChain->GetBranch("ScaleFactor_FTAG")) {
+    fChain->SetBranchAddress("ScaleFactor_FTAG", &ScaleFactor_FTAG, &b_ScaleFactor_FTAG);
+  }
+  if (fChain->GetBranch("ScaleFactor_JVT")) {
+    fChain->SetBranchAddress("ScaleFactor_JVT", &ScaleFactor_JVT, &b_ScaleFactor_JVT);
+  }
   fChain->SetBranchAddress("jet_n", &jet_n, &b_jet_n);
   fChain->SetBranchAddress("jet_pt", &jet_pt, &b_jet_pt);
   fChain->SetBranchAddress("jet_eta", &jet_eta, &b_jet_eta);
@@ -295,9 +316,15 @@ void HWWAnalysis::Init(TTree *tree)
   fChain->SetBranchAddress("jet_btag_quantile", &jet_btag_quantile, &b_jet_btag_quantile);
   fChain->SetBranchAddress("jet_jvt", &jet_jvt, &b_jet_jvt);
 
-  fChain->SetBranchAddress("ScaleFactor_ELE", &ScaleFactor_ELE, &b_ScaleFactor_ELE);
-  fChain->SetBranchAddress("ScaleFactor_MUON", &ScaleFactor_MUON, &b_ScaleFactor_MUON);
-  fChain->SetBranchAddress("ScaleFactor_LepTRIGGER", &ScaleFactor_LepTRIGGER, &b_ScaleFactor_LepTRIGGER);
+  if (fChain->GetBranch("ScaleFactor_ELE")) {
+    fChain->SetBranchAddress("ScaleFactor_ELE", &ScaleFactor_ELE, &b_ScaleFactor_ELE);
+  }
+  if (fChain->GetBranch("ScaleFactor_MUON")) {
+    fChain->SetBranchAddress("ScaleFactor_MUON", &ScaleFactor_MUON, &b_ScaleFactor_MUON);
+  }
+  if (fChain->GetBranch("ScaleFactor_LepTRIGGER")) {
+    fChain->SetBranchAddress("ScaleFactor_LepTRIGGER", &ScaleFactor_LepTRIGGER, &b_ScaleFactor_LepTRIGGER);
+  }
 
   fChain->SetBranchAddress("lep_n", &lep_n, &b_lep_n);
   fChain->SetBranchAddress("lep_type", &lep_type, &b_lep_type);
@@ -315,15 +342,16 @@ void HWWAnalysis::Init(TTree *tree)
   fChain->SetBranchAddress("lep_isTightID", &lep_isTightID, &b_lep_isTightID);
   fChain->SetBranchAddress("lep_isTightIso", &lep_isTightIso, &b_lep_isTightIso);
   fChain->SetBranchAddress("lep_isTrigMatched", &lep_isTrigMatched, &b_lep_isTrigMatched);
-  fChain->SetBranchAddress("ScaleFactor_PHOTON", &ScaleFactor_PHOTON, &b_ScaleFactor_PHOTON);
-  fChain->SetBranchAddress("ScaleFactor_TAU", &ScaleFactor_TAU, &b_ScaleFactor_TAU);
+  if (fChain->GetBranch("ScaleFactor_PHOTON")) {
+    fChain->SetBranchAddress("ScaleFactor_PHOTON", &ScaleFactor_PHOTON, &b_ScaleFactor_PHOTON);
+  }
+  if (fChain->GetBranch("ScaleFactor_TAU")) {
+    fChain->SetBranchAddress("ScaleFactor_TAU", &ScaleFactor_TAU, &b_ScaleFactor_TAU);
+  }
   fChain->SetBranchAddress("met", &met, &b_met);
   fChain->SetBranchAddress("met_phi", &met_phi, &b_met_phi);
   fChain->SetBranchAddress("met_mpx", &met_mpx, &b_met_mpx);
   fChain->SetBranchAddress("met_mpy", &met_mpy, &b_met_mpy);
-
-  fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
-  
 }
 
 Bool_t HWWAnalysis::Notify()
