@@ -136,6 +136,13 @@ void HyyAnalysis::Init(TTree *tree)
     photon_ptcone20 = 0;
     photon_isTightID = 0;
     photon_isTightIso = 0;
+    ScaleFactor_PILEUP = 1;
+    ScaleFactor_PHOTON = 1;
+    mcWeight = 1;
+    xsec = 1;
+    filteff = 1;
+    kfac = 1;
+    initial_sum_of_weights = 1;
 
     // Set branch addresses and branch pointers
     if (!tree)
@@ -143,11 +150,16 @@ void HyyAnalysis::Init(TTree *tree)
     fChain = tree;
     fChain->SetMakeClass(1);
 
-    fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
-    fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
-    fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
-    fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
-    fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
+    if (fChain->GetBranch("ScaleFactor_PILEUP"))
+        fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
+    if (fChain->GetBranch("mcWeight"))
+        fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
+    if (fChain->GetBranch("xsec"))
+        fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
+    if (fChain->GetBranch("filteff"))
+        fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
+    if (fChain->GetBranch("kfac"))
+        fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
 
     fChain->SetBranchAddress("trigP", &trigP, &b_trigP);
 
@@ -160,9 +172,11 @@ void HyyAnalysis::Init(TTree *tree)
 
     fChain->SetBranchAddress("photon_isTightID", &photon_isTightID, &b_photon_isTightID);
     fChain->SetBranchAddress("photon_isTightIso", &photon_isTightIso, &b_photon_isTightIso);
-    fChain->SetBranchAddress("ScaleFactor_PHOTON", &ScaleFactor_PHOTON, &b_ScaleFactor_PHOTON);
+    if (fChain->GetBranch("ScaleFactor_PHOTON"))
+        fChain->SetBranchAddress("ScaleFactor_PHOTON", &ScaleFactor_PHOTON, &b_ScaleFactor_PHOTON);
 
-    fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
+    if (fChain->GetBranch("sum_of_weights"))
+        fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
 }
 
 Bool_t HyyAnalysis::Notify()
