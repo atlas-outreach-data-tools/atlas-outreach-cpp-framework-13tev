@@ -19,7 +19,7 @@ void TTbarDilepAnalysis::define_histograms()
   // Scale factors histograms
 
   hist_ScaleFactor_PILEUP = new TH1F("hist_ScaleFactor_PILEUP", "Scale Factor for PILEUP; ; Events / 0.1 bins", 100, -2, 4);
-  hist_ScaleFactor_BTAG = new TH1F("hist_ScaleFactor_BTAG", "Scale Factor for BTAG; ; Events / 0.05 bins", 100, -2, 4);
+  hist_ScaleFactor_FTAG = new TH1F("hist_ScaleFactor_FTAG", "Scale Factor for FTAG; ; Events / 0.05 bins", 100, -2, 4);
   hist_ScaleFactor_ELE = new TH1F("hist_ScaleFactor_ELE", "Scale Factor for ELE; ; Events / 0.05 bins", 100, -2, 4);
   hist_ScaleFactor_MUON = new TH1F("hist_ScaleFactor_MUON", "Scale Factor for MUON; ; Events / 0.05 bins", 100, -2, 4);
   hist_ScaleFactor_PHOTON = new TH1F("hist_ScaleFactor_PHOTON", "Scale Factor for PHOTON; ; Events / 0.05 bins", 100, -2, 4);
@@ -43,7 +43,7 @@ void TTbarDilepAnalysis::FillOutputList()
   // Scale factors histograms
 
   GetOutputList()->Add(hist_ScaleFactor_PILEUP);
-  GetOutputList()->Add(hist_ScaleFactor_BTAG);
+  GetOutputList()->Add(hist_ScaleFactor_FTAG);
   GetOutputList()->Add(hist_ScaleFactor_ELE);
   GetOutputList()->Add(hist_ScaleFactor_MUON);
   GetOutputList()->Add(hist_ScaleFactor_PHOTON);
@@ -68,7 +68,7 @@ void TTbarDilepAnalysis::WriteHistograms()
   hist_ScaleFactor_ELE->Write();
   hist_ScaleFactor_MUON->Write();
   hist_ScaleFactor_TAU->Write();
-  hist_ScaleFactor_BTAG->Write();
+  hist_ScaleFactor_FTAG->Write();
   hist_ScaleFactor_PILEUP->Write();
   hist_ScaleFactor_lepTRIGGER->Write();
   hist_ScaleFactor_JVT->Write();
@@ -96,9 +96,9 @@ void TTbarDilepAnalysis::mc_under_and_overflow(){
     hist_ScaleFactor_PILEUP->AddBinContent(1, hist_ScaleFactor_PILEUP->GetBinContent(0));
   }
 
-  // For hist_ScaleFactor_BTAG
-  if (TMath::Abs(hist_ScaleFactor_BTAG->GetBinContent(0)) > 0) {
-    hist_ScaleFactor_BTAG->AddBinContent(1, hist_ScaleFactor_BTAG->GetBinContent(0));
+  // For hist_ScaleFactor_FTAG
+  if (TMath::Abs(hist_ScaleFactor_FTAG->GetBinContent(0)) > 0) {
+    hist_ScaleFactor_FTAG->AddBinContent(1, hist_ScaleFactor_FTAG->GetBinContent(0));
   }
 
   // For hist_ScaleFactor_ELE
@@ -140,9 +140,9 @@ void TTbarDilepAnalysis::mc_under_and_overflow(){
     hist_ScaleFactor_PILEUP->AddBinContent(hist_ScaleFactor_PILEUP->GetNbinsX(), hist_ScaleFactor_PILEUP->GetBinContent(hist_ScaleFactor_PILEUP->GetNbinsX()+1));
   }
 
-  // For hist_ScaleFactor_BTAG
-  if( TMath::Abs(hist_ScaleFactor_BTAG->GetBinContent(hist_ScaleFactor_BTAG->GetNbinsX()+1)) > 0 ){
-    hist_ScaleFactor_BTAG->AddBinContent(hist_ScaleFactor_BTAG->GetNbinsX(), hist_ScaleFactor_BTAG->GetBinContent(hist_ScaleFactor_BTAG->GetNbinsX()+1));
+  // For hist_ScaleFactor_FTAG
+  if( TMath::Abs(hist_ScaleFactor_FTAG->GetBinContent(hist_ScaleFactor_FTAG->GetNbinsX()+1)) > 0 ){
+    hist_ScaleFactor_FTAG->AddBinContent(hist_ScaleFactor_FTAG->GetNbinsX(), hist_ScaleFactor_FTAG->GetBinContent(hist_ScaleFactor_FTAG->GetNbinsX()+1));
   }
 
   // For hist_ScaleFactor_ELE
@@ -177,10 +177,10 @@ void TTbarDilepAnalysis::mc_under_and_overflow(){
   
 }
 
-void TTbarDilepAnalysis::fill_hist_scale_factors(float SF_PILEUP, float SF_BTAG, float SF_ELE, float SF_MUON, float SF_PHOTON, float SF_TAU, float SF_lepTRIGGER, float SF_JVT){
+void TTbarDilepAnalysis::fill_hist_scale_factors(float SF_PILEUP, float SF_FTAG, float SF_ELE, float SF_MUON, float SF_PHOTON, float SF_TAU, float SF_lepTRIGGER, float SF_JVT){
 
   hist_ScaleFactor_PILEUP->Fill(SF_PILEUP);
-  hist_ScaleFactor_BTAG->Fill(SF_BTAG);
+  hist_ScaleFactor_FTAG->Fill(SF_FTAG);
   hist_ScaleFactor_ELE->Fill(SF_ELE);
   hist_ScaleFactor_MUON->Fill(SF_MUON);
   hist_ScaleFactor_PHOTON->Fill(SF_PHOTON);

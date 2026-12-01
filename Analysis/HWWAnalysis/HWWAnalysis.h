@@ -103,7 +103,6 @@ class HWWAnalysis : public TSelector {
   Bool_t trigM;
 
   Float_t ScaleFactor_FTAG;
-  Float_t ScaleFactor_BTAG;
   Float_t ScaleFactor_JVT;
   Int_t jet_n;
   
@@ -160,7 +159,6 @@ class HWWAnalysis : public TSelector {
   TBranch *b_trigM;
 
   TBranch *b_ScaleFactor_FTAG;
-  TBranch *b_ScaleFactor_BTAG;
   TBranch *b_ScaleFactor_JVT;
   TBranch *b_jet_n;
 

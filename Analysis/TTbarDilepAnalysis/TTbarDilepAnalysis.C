@@ -28,10 +28,10 @@ string name;
 void TTbarDilepAnalysis::Begin(TTree * )
 {
   nEvents=0;
-  xsec_SF = 0;
-  totalSumOfWeights_SF = 0;
-  filteff_SF = 0;
-  kfac_SF = 0;
+  xsec_SF = 1;
+  totalSumOfWeights_SF = 1;
+  filteff_SF = 1;
+  kfac_SF = 1;
 
   good_event_lep = 0;
   two_electrons_lep = 0;
@@ -91,12 +91,6 @@ Bool_t TTbarDilepAnalysis::Process(Long64_t entry)
     
     if( is_data==true ){
       weight = 1.;
-      if(entry==0){
-	xsec_SF = 1.;
-	totalSumOfWeights_SF = 1.;
-	filteff_SF = 1.;
-	kfac_SF = 1.;
-      }
     }
     if( is_data==false ){
       if(entry==0){
@@ -228,7 +222,7 @@ Bool_t TTbarDilepAnalysis::Process(Long64_t entry)
 		FillHistogramsGlobal( names_of_global_variable[ii], weight, histonames_of_global_variable[ii] );
 	      }
 
-	      fill_hist_scale_factors(ScaleFactor_PILEUP, ScaleFactor_BTAG, ScaleFactor_ELE, ScaleFactor_MUON, ScaleFactor_PHOTON, ScaleFactor_TAU, ScaleFactor_LepTRIGGER, ScaleFactor_JVT);
+	      fill_hist_scale_factors(ScaleFactor_PILEUP, ScaleFactor_FTAG, ScaleFactor_ELE, ScaleFactor_MUON, ScaleFactor_PHOTON, ScaleFactor_TAU, ScaleFactor_LepTRIGGER, ScaleFactor_JVT);
 	    }		   		  		      
 	  }
 	}
