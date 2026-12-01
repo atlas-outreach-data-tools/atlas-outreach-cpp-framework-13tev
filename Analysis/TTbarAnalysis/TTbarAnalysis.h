@@ -267,6 +267,11 @@ void TTbarAnalysis::Init(TTree *tree)
   lep_isTightID = 0;
   lep_isTightIso = 0;
   lep_isTrigMatched = 0;
+  mcWeight = 1;
+  initial_sum_of_weights = 1;
+  xsec = 1;
+  filteff = 1;
+  kfac = 1;
   
   // Set branch addresses and branch pointers
   if (!tree) return;
@@ -274,10 +279,18 @@ void TTbarAnalysis::Init(TTree *tree)
   fChain->SetMakeClass(1);
   
   fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
-  fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
-  fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
-  fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
-  fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
+  if (fChain->GetBranch("mcWeight")) {
+    fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
+  }
+  if (fChain->GetBranch("xsec")) {
+    fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
+  }
+  if (fChain->GetBranch("filteff")) {
+    fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
+  }
+  if (fChain->GetBranch("kfac")) {
+    fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
+  }
 
   fChain->SetBranchAddress("trigE", &trigE, &b_trigE);
   fChain->SetBranchAddress("trigM", &trigM, &b_trigM);
@@ -320,7 +333,9 @@ void TTbarAnalysis::Init(TTree *tree)
   fChain->SetBranchAddress("met_mpx", &met_mpx, &b_met_mpx);
   fChain->SetBranchAddress("met_mpy", &met_mpy, &b_met_mpy);
   
-  fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
+  if (fChain->GetBranch("sum_of_weights")) {
+    fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
+  }
   
 }
 
