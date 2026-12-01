@@ -248,6 +248,8 @@ void TTbarDilepAnalysis::Init(TTree *tree)
   ScaleFactor_PILEUP = 1;
   ScaleFactor_FTAG = 1;
   ScaleFactor_JVT = 1;
+  ScaleFactor_PHOTON = 1;
+  ScaleFactor_TAU = 1;
   mcWeight = 1;
   xsec = 1;
   filteff = 1;

@@ -268,6 +268,14 @@ void HWWAnalysis::Init(TTree *tree)
   lep_isTightID = 0;
   lep_isTightIso = 0;
   lep_isTrigMatched = 0;
+  ScaleFactor_PILEUP = 1;
+  ScaleFactor_FTAG = 1;
+  ScaleFactor_JVT = 1;
+  ScaleFactor_ELE = 1;
+  ScaleFactor_MUON = 1;
+  ScaleFactor_LepTRIGGER = 1;
+  ScaleFactor_PHOTON = 1;
+  ScaleFactor_TAU = 1;
   mcWeight = 1;
   initial_sum_of_weights = 1;
   xsec = 1;

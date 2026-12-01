@@ -278,6 +278,8 @@ void ZTauTauAnalysis::Init(TTree *tree)
   ScaleFactor_ELE = 1;
   ScaleFactor_MUON = 1;
   ScaleFactor_LepTRIGGER = 1;
+  ScaleFactor_FTAG = 1;
+  ScaleFactor_PHOTON = 1;
   ScaleFactor_TAU = 1;
   ScaleFactor_JVT = 1;
   mcWeight = 1;
