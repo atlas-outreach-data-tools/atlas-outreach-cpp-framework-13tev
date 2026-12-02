@@ -33,7 +33,7 @@ class TTbarDilepAnalysis : public TSelector {
   // Scale factors histograms
 
   TH1F *hist_ScaleFactor_PILEUP = 0;
-  TH1F *hist_ScaleFactor_BTAG = 0;
+  TH1F *hist_ScaleFactor_FTAG = 0;
   TH1F *hist_ScaleFactor_ELE = 0;
   TH1F *hist_ScaleFactor_MUON = 0;
   TH1F *hist_ScaleFactor_PHOTON = 0;
@@ -63,7 +63,6 @@ class TTbarDilepAnalysis : public TSelector {
   Bool_t trigM;
 
   Float_t ScaleFactor_FTAG;
-  Float_t ScaleFactor_BTAG;
   Float_t ScaleFactor_JVT;
   Int_t jet_n;
   
@@ -120,7 +119,6 @@ class TTbarDilepAnalysis : public TSelector {
   TBranch *b_trigM;
 
   TBranch *b_ScaleFactor_FTAG;
-  TBranch *b_ScaleFactor_BTAG;
   TBranch *b_ScaleFactor_JVT;
   TBranch *b_jet_n;
 
@@ -181,7 +179,7 @@ class TTbarDilepAnalysis : public TSelector {
 
   virtual void    FillHistogramsGlobal( double m, float w , TString s);
   virtual void    mc_under_and_overflow();
-  virtual void    fill_hist_scale_factors(float SF_PILEUP, float SF_BTAG, float SF_ELE, float SF_MUON, float SF_PHOTON, float SF_TAU, float SF_lepTRIGGER, float SF_JVT);
+  virtual void    fill_hist_scale_factors(float SF_PILEUP, float SF_FTAG, float SF_ELE, float SF_MUON, float SF_PHOTON, float SF_TAU, float SF_lepTRIGGER, float SF_JVT);
 
   
   // Get Output List to save our histograms in the output file
@@ -245,23 +243,49 @@ void TTbarDilepAnalysis::Init(TTree *tree)
   lep_isTightID = 0;
   lep_isTightIso = 0;
   lep_isTrigMatched = 0;
+  ScaleFactor_ELE = 1;
+  ScaleFactor_MUON = 1;
+  ScaleFactor_LepTRIGGER = 1;
+  ScaleFactor_PILEUP = 1;
+  ScaleFactor_FTAG = 1;
+  ScaleFactor_JVT = 1;
+  ScaleFactor_PHOTON = 1;
+  ScaleFactor_TAU = 1;
+  mcWeight = 1;
+  xsec = 1;
+  filteff = 1;
+  kfac = 1;
+  initial_sum_of_weights = 1;
   
   // Set branch addresses and branch pointers
   if (!tree) return;
   fChain = tree;
   fChain->SetMakeClass(1);
 
-  fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
-  fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
-  fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
-  fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
-  fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
+  if (fChain->GetBranch("ScaleFactor_PILEUP")) {
+    fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
+  }
+  if (fChain->GetBranch("mcWeight")) {
+    fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
+  }
+  if (fChain->GetBranch("xsec")) {
+    fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
+  }
+  if (fChain->GetBranch("filteff")) {
+    fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
+  }
+  if (fChain->GetBranch("kfac")) {
+    fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
+  }
   fChain->SetBranchAddress("trigE", &trigE, &b_trigE);
   fChain->SetBranchAddress("trigM", &trigM, &b_trigM);
 
-  fChain->SetBranchAddress("ScaleFactor_FTAG", &ScaleFactor_FTAG, &b_ScaleFactor_FTAG);
-  fChain->SetBranchAddress("ScaleFactor_BTAG", &ScaleFactor_BTAG, &b_ScaleFactor_BTAG);
-  fChain->SetBranchAddress("ScaleFactor_JVT", &ScaleFactor_JVT, &b_ScaleFactor_JVT);
+  if (fChain->GetBranch("ScaleFactor_FTAG")) {
+    fChain->SetBranchAddress("ScaleFactor_FTAG", &ScaleFactor_FTAG, &b_ScaleFactor_FTAG);
+  }
+  if (fChain->GetBranch("ScaleFactor_JVT")) {
+    fChain->SetBranchAddress("ScaleFactor_JVT", &ScaleFactor_JVT, &b_ScaleFactor_JVT);
+  }
   fChain->SetBranchAddress("jet_n", &jet_n, &b_jet_n);
   fChain->SetBranchAddress("jet_pt", &jet_pt, &b_jet_pt);
   fChain->SetBranchAddress("jet_eta", &jet_eta, &b_jet_eta);
@@ -270,9 +294,15 @@ void TTbarDilepAnalysis::Init(TTree *tree)
   fChain->SetBranchAddress("jet_btag_quantile", &jet_btag_quantile, &b_jet_btag_quantile);
   fChain->SetBranchAddress("jet_jvt", &jet_jvt, &b_jet_jvt);
 
-  fChain->SetBranchAddress("ScaleFactor_ELE", &ScaleFactor_ELE, &b_ScaleFactor_ELE);
-  fChain->SetBranchAddress("ScaleFactor_MUON", &ScaleFactor_MUON, &b_ScaleFactor_MUON);
-  fChain->SetBranchAddress("ScaleFactor_LepTRIGGER", &ScaleFactor_LepTRIGGER, &b_ScaleFactor_LepTRIGGER);
+  if (fChain->GetBranch("ScaleFactor_ELE")) {
+    fChain->SetBranchAddress("ScaleFactor_ELE", &ScaleFactor_ELE, &b_ScaleFactor_ELE);
+  }
+  if (fChain->GetBranch("ScaleFactor_MUON")) {
+    fChain->SetBranchAddress("ScaleFactor_MUON", &ScaleFactor_MUON, &b_ScaleFactor_MUON);
+  }
+  if (fChain->GetBranch("ScaleFactor_LepTRIGGER")) {
+    fChain->SetBranchAddress("ScaleFactor_LepTRIGGER", &ScaleFactor_LepTRIGGER, &b_ScaleFactor_LepTRIGGER);
+  }
   
   fChain->SetBranchAddress("lep_n", &lep_n, &b_lep_n);
   fChain->SetBranchAddress("lep_type", &lep_type, &b_lep_type);
@@ -298,7 +328,9 @@ void TTbarDilepAnalysis::Init(TTree *tree)
   fChain->SetBranchAddress("met_mpx", &met_mpx, &b_met_mpx);
   fChain->SetBranchAddress("met_mpy", &met_mpy, &b_met_mpy);
 
-  fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
+  if (fChain->GetBranch("sum_of_weights")) {
+    fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
+  }
   
 }
 

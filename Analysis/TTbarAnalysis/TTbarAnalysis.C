@@ -28,10 +28,10 @@ string name;
 void TTbarAnalysis::Begin(TTree * )
 { 
   nEvents=0;
-  xsec_SF = 0;
-  totalSumOfWeights_SF = 0;
-  filteff_SF = 0;
-  kfac_SF = 0;
+  xsec_SF = 1;
+  totalSumOfWeights_SF = 1;
+  filteff_SF = 1;
+  kfac_SF = 1;
   
   good_event_lep = 0;
   two_electrons_lep = 0;
@@ -91,12 +91,6 @@ Bool_t TTbarAnalysis::Process(Long64_t entry)
     
     if( is_data==true ){
       weight = 1.;
-      if(entry==0){
-	xsec_SF = 1.;
-	totalSumOfWeights_SF = 1.;
-	filteff_SF = 1.;
-	kfac_SF = 1.;
-      }
     }
     if( is_data==false ){
       if(entry==0){
