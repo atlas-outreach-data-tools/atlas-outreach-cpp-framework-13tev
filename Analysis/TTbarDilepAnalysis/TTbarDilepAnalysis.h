@@ -33,6 +33,7 @@ class TTbarDilepAnalysis : public TSelector {
   // Scale factors histograms
 
   TH1F *hist_ScaleFactor_PILEUP = 0;
+  TH1F *hist_ScaleFactor_FTAG = 0;
   TH1F *hist_ScaleFactor_ELE = 0;
   TH1F *hist_ScaleFactor_MUON = 0;
   TH1F *hist_ScaleFactor_PHOTON = 0;
