@@ -93,7 +93,6 @@ class HWWAnalysis : public TSelector {
   //////////////////////////////////////////////////////////
   // Declaration of leaf types
   
-  Float_t ScaleFactor_PILEUP;
   Float_t mcWeight;
   Double_t xsec;
   Double_t filteff;
@@ -102,8 +101,6 @@ class HWWAnalysis : public TSelector {
   Bool_t trigE;
   Bool_t trigM;
 
-  Float_t ScaleFactor_FTAG;
-  Float_t ScaleFactor_JVT;
   Int_t jet_n;
   
   ROOT::VecOps::RVec<float> *jet_pt;
@@ -113,9 +110,14 @@ class HWWAnalysis : public TSelector {
   ROOT::VecOps::RVec<int> *jet_btag_quantile;
   ROOT::VecOps::RVec<bool> *jet_jvt;
 
+  Float_t ScaleFactor_FTAG;
+  Float_t ScaleFactor_JVT;
   Float_t ScaleFactor_ELE;
   Float_t ScaleFactor_MUON;
   Float_t ScaleFactor_LepTRIGGER;
+  Float_t ScaleFactor_PILEUP;
+  Float_t ScaleFactor_PHOTON;
+  Float_t ScaleFactor_TAU;
   
   Int_t lep_n;
 
@@ -136,8 +138,6 @@ class HWWAnalysis : public TSelector {
   ROOT::VecOps::RVec<bool> *lep_isTightIso;
   ROOT::VecOps::RVec<bool> *lep_isTrigMatched;
   
-  Float_t ScaleFactor_PHOTON;
-  Float_t ScaleFactor_TAU;
   Float_t met;
   Float_t met_phi;
   Float_t met_mpx;
@@ -149,7 +149,6 @@ class HWWAnalysis : public TSelector {
   
   // List of branches
   
-  TBranch *b_ScaleFactor_PILEUP;
   TBranch *b_mcWeight;
   TBranch *b_xsec;
   TBranch *b_filteff;
@@ -158,8 +157,6 @@ class HWWAnalysis : public TSelector {
   TBranch *b_trigE;
   TBranch *b_trigM;
 
-  TBranch *b_ScaleFactor_FTAG;
-  TBranch *b_ScaleFactor_JVT;
   TBranch *b_jet_n;
 
   TBranch *b_jet_pt;
@@ -168,9 +165,15 @@ class HWWAnalysis : public TSelector {
   TBranch *b_jet_e;
   TBranch *b_jet_btag_quantile;
   TBranch *b_jet_jvt;
+  
+  TBranch *b_ScaleFactor_PILEUP;
+  TBranch *b_ScaleFactor_FTAG;
+  TBranch *b_ScaleFactor_JVT;
   TBranch *b_ScaleFactor_ELE;
   TBranch *b_ScaleFactor_MUON;
   TBranch *b_ScaleFactor_LepTRIGGER;
+  TBranch *b_ScaleFactor_PHOTON;
+  TBranch *b_ScaleFactor_TAU;
   
   TBranch *b_lep_n;
   TBranch *b_lep_type;
@@ -190,8 +193,6 @@ class HWWAnalysis : public TSelector {
   TBranch *b_lep_isTightIso;
   TBranch *b_lep_isTrigMatched;
   
-  TBranch *b_ScaleFactor_PHOTON;
-  TBranch *b_ScaleFactor_TAU;
   TBranch *b_met;
   TBranch *b_met_phi;
   TBranch *b_met_mpx;
@@ -311,7 +312,7 @@ void HWWAnalysis::Init(TTree *tree)
 
   fChain->SetBranchAddress("trigE", &trigE, &b_trigE);
   fChain->SetBranchAddress("trigM", &trigM, &b_trigM);
-  
+
   fChain->SetBranchAddress("jet_n", &jet_n, &b_jet_n);
   fChain->SetBranchAddress("jet_pt", &jet_pt, &b_jet_pt);
   fChain->SetBranchAddress("jet_eta", &jet_eta, &b_jet_eta);
