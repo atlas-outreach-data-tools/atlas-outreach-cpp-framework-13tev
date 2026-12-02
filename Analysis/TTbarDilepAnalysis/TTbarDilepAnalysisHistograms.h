@@ -18,11 +18,11 @@ void TTbarDilepAnalysis::define_histograms()
 
   // Scale factors histograms
 
-  hist_ScaleFactor_PILEUP = new TH1F("hist_ScaleFactor_PILEUP", "Scale Factor for PILEUP; ; Events / 0.1 bins", 100, -2, 4);
-  hist_ScaleFactor_FTAG = new TH1F("hist_ScaleFactor_FTAG", "Scale Factor for FTAG; ; Events / 0.05 bins", 100, -2, 4);
-  hist_ScaleFactor_ELE = new TH1F("hist_ScaleFactor_ELE", "Scale Factor for ELE; ; Events / 0.05 bins", 100, -2, 4);
-  hist_ScaleFactor_MUON = new TH1F("hist_ScaleFactor_MUON", "Scale Factor for MUON; ; Events / 0.05 bins", 100, -2, 4);
-  hist_ScaleFactor_PHOTON = new TH1F("hist_ScaleFactor_PHOTON", "Scale Factor for PHOTON; ; Events / 0.05 bins", 100, -2, 4);
+  hist_ScaleFactor_PILEUP = new TH1F("hist_ScaleFactor_PILEUP", "Scale Factor for PILEUP; ; Events / 0.1 bins", 60, -2, 4);
+  hist_ScaleFactor_FTAG = new TH1F("hist_ScaleFactor_FTAG", "Scale Factor for FTAG; ; Events / 0.05 bins", 120, -2, 4);
+  hist_ScaleFactor_ELE = new TH1F("hist_ScaleFactor_ELE", "Scale Factor for ELE; ; Events / 0.05 bins", 120, -2, 4);
+  hist_ScaleFactor_MUON = new TH1F("hist_ScaleFactor_MUON", "Scale Factor for MUON; ; Events / 0.05 bins", 120, -2, 4);
+  hist_ScaleFactor_PHOTON = new TH1F("hist_ScaleFactor_PHOTON", "Scale Factor for PHOTON; ; Events / 0.05 bins", 120, -2, 4);
   hist_ScaleFactor_TAU = new TH1F("hist_ScaleFactor_TAU", "Scale Factor for TAU; ; Events / 0.05 bins", 100, -1, 4);
   hist_ScaleFactor_lepTRIGGER = new TH1F("hist_ScaleFactor_lepTRIGGER", "Scale Factor for lepTRIGGER; ; Events / 0.05 bins", 100, -1, 4);
   hist_ScaleFactor_JVT = new TH1F("hist_ScaleFactor_JVT", "Scale Factor for JVT; ; Events / 0.05 bins", 100, -1, 4);
