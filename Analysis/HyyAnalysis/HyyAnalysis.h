@@ -124,6 +124,13 @@ public:
 #endif
 
 #ifdef HyyAnalysis_cxx
+template <typename T>
+void SetBranchIfExists(TTree* tree, const char* name, T* address, TBranch** branch)
+{
+  if (tree->GetBranch(name)) {
+    tree->SetBranchAddress(name, address, branch);
+  }
+}
 void HyyAnalysis::Init(TTree *tree)
 {
 
@@ -150,16 +157,14 @@ void HyyAnalysis::Init(TTree *tree)
     fChain = tree;
     fChain->SetMakeClass(1);
 
-    if (fChain->GetBranch("ScaleFactor_PILEUP"))
-        fChain->SetBranchAddress("ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
-    if (fChain->GetBranch("mcWeight"))
-        fChain->SetBranchAddress("mcWeight", &mcWeight, &b_mcWeight);
-    if (fChain->GetBranch("xsec"))
-        fChain->SetBranchAddress("xsec", &xsec, &b_xsec);
-    if (fChain->GetBranch("filteff"))
-        fChain->SetBranchAddress("filteff", &filteff, &b_filteff);
-    if (fChain->GetBranch("kfac"))
-        fChain->SetBranchAddress("kfac", &kfac, &b_kfac);
+    SetBranchIfExists(fChain, "ScaleFactor_PILEUP", &ScaleFactor_PILEUP, &b_ScaleFactor_PILEUP);
+    SetBranchIfExists(fChain, "ScaleFactor_PHOTON", &ScaleFactor_PHOTON, &b_ScaleFactor_PHOTON);
+
+    SetBranchIfExists(fChain, "mcWeight", &mcWeight, &b_mcWeight);
+    SetBranchIfExists(fChain, "xsec", &xsec, &b_xsec);
+    SetBranchIfExists(fChain, "filteff", &filteff, &b_filteff);
+    SetBranchIfExists(fChain, "kfac", &kfac, &b_kfac);
+    SetBranchIfExists(fChain, "sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
 
     fChain->SetBranchAddress("trigP", &trigP, &b_trigP);
 
@@ -171,12 +176,7 @@ void HyyAnalysis::Init(TTree *tree)
     fChain->SetBranchAddress("photon_ptcone20", &photon_ptcone20, &b_photon_ptcone20);
 
     fChain->SetBranchAddress("photon_isTightID", &photon_isTightID, &b_photon_isTightID);
-    fChain->SetBranchAddress("photon_isTightIso", &photon_isTightIso, &b_photon_isTightIso);
-    if (fChain->GetBranch("ScaleFactor_PHOTON"))
-        fChain->SetBranchAddress("ScaleFactor_PHOTON", &ScaleFactor_PHOTON, &b_ScaleFactor_PHOTON);
-
-    if (fChain->GetBranch("sum_of_weights"))
-        fChain->SetBranchAddress("sum_of_weights", &initial_sum_of_weights, &b_initial_sum_of_weights);
+    fChain->SetBranchAddress("photon_isTightIso", &photon_isTightIso, &b_photon_isTightIso);    
 }
 
 Bool_t HyyAnalysis::Notify()
